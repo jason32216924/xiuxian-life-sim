@@ -394,6 +394,11 @@ background:linear-gradient(180deg,#f7e7ba,var(--gold-l));border:1px solid var(--
 
 /* ===== FootLife 結構改編：資源 / 卡片 / 節點 / 媒體總結 ===== */
 html{scroll-padding-bottom:118px}
+.flash-result{margin:12px 0 4px;border-radius:12px;padding:11px 14px;font-size:14.5px;line-height:1.65;border:1.5px solid}
+.flash-result.ok{background:#eaf3e4;border-color:#9dc493;color:#2c4a34}
+.flash-result.bad{background:#f7e8e2;border-color:#d8a08e;color:#6e2f22}
+.flash-lines{font-size:13px;opacity:.85;margin-top:3px}
+.card .big-btn.static-btn{position:static}
 .card{padding-bottom:96px}
 .card .big-btn{position:sticky;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:24}
 .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin-top:10px;font-size:11.5px;color:#bcc7ae}
@@ -567,10 +572,10 @@ var STATS=[
 {id:"yao",nm:"藥理",ds:"煉丹、療傷、識藥"}
 ];
 var REALMS=[
-{nm:"凡人",need:0,life:85},{nm:"練氣",need:20,life:110},{nm:"築基",need:60,life:160},
-{nm:"金丹",need:130,life:260},{nm:"元嬰",need:240,life:450},{nm:"化神",need:420,life:800},
-{nm:"煉虛",need:700,life:1400},{nm:"合體",need:1100,life:2400},{nm:"大乘",need:1700,life:4000},
-{nm:"渡劫",need:2600,life:6000},{nm:"飛升",need:2600,life:9999}
+{nm:"凡人",need:0,life:72},{nm:"練氣",need:30,life:92},{nm:"築基",need:95,life:122},
+{nm:"金丹",need:200,life:165},{nm:"元嬰",need:390,life:235},{nm:"化神",need:680,life:340},
+{nm:"煉虛",need:1100,life:490},{nm:"合體",need:1750,life:700},{nm:"大乘",need:2700,life:1020},
+{nm:"渡劫",need:4000,life:1500},{nm:"飛升",need:4000,life:9999}
 ];
 var ROUTES=[
 {id:"tian",nm:"天靈根",ds:"悟性 +14、神識 +8，學什麼都快",bonus:{wu:14,shen:8},weights:{xiu:.75,wu:1,ti:.35,yun:.5,mei:.45,gen:.5,shen:.9,fa:.45,yao:.55}},
@@ -783,7 +788,7 @@ var EVENTS=[
 {id:"o_reflect",t:"整理一生感悟",x:"你開始寫修煉手札，把數百年的心得、走過的彎路一一記下。寫著寫著，許多想不通的事忽然通了。",stat:"wu",kind:"cult",st:"old"},
 {id:"o_oldfriend",t:"老友重逢",x:"昔年的摯友拄著拐杖來訪，兩人相對大笑，又相對沉默。當年一起闖江湖的人，如今只剩你們兩個了。",stat:"mei",kind:"friend",st:"old"},
 {id:"o_decline",t:"氣血衰敗",x:"清晨打坐，你發現氣血運轉不如從前，鬢邊也添了白髮。歲月不饒人，哪怕是修士也一樣。",stat:"ti",kind:"decline",st:"old"},
-{id:"o_tribprep",t:"為渡劫做準備",x:"天劫的氣息越來越近。你開始四處蒐集避雷法寶、加固洞府陣法，為那一天做萬全準備。",stat:"ti",kind:"tribprep",st:"old",minR:5},
+{id:"o_tribprep",t:"為渡劫做準備",x:"天劫的氣息越來越近。你開始四處蒐集避雷法寶、加固洞府陣法，為那一天做萬全準備。",stat:"ti",kind:"tribprep",st:"middle old final",minR:7},
 {id:"o_elder",t:"太上長老",x:"宗門請你出任太上長老，只需在危難時坐鎮。年輕弟子們看你的眼神，像在看一座山。",stat:"mei",kind:"legacy",st:"old",sect:1,minR:4},
 {id:"o_wander",t:"雲遊四海",x:"放下宗門俗務，你化作普通老者雲遊天下，在市井煙火裡體會另一種大道。",stat:"yun",kind:"loot",st:"old"},
 {id:"o_lifedeath",t:"參悟生死",x:"送走又一位故人後，你在墳前坐了一夜。生死之間的大恐怖與大自在，你似乎摸到了一點邊。",stat:"wu",kind:"cult",st:"old"},
@@ -899,7 +904,7 @@ var EVENTS=[
 {id:"b5",t:"拳碎法寶",x:"有人祭出法寶壓你，你一拳轟碎。江湖從此傳：這人的拳頭比法寶還硬。",stat:"ti",kind:"fight",st:"middle old",minStat:["ti", 320],minR:3},
 {id:"b6",t:"煉體秘藥",x:"體修前輩留下一缸煉體藥浴，泡下去如萬蟻噬骨，泡完脫胎換骨。",stat:"ti",kind:"heal",st:"young middle old",minStat:["ti", 100],minR:1},
 {id:"b7",t:"扛鼎大賽",x:"修仙界扛鼎大賽，鼎重萬斤，參賽者全是體修。你活動了一下肩膀。",stat:"ti",kind:"bracket",st:"young middle",minStat:["ti", 140]},
-{id:"b8",t:"肉身渡劫預演",x:"你主動引一道天雷淬體，旁人看得心驚膽跳。這是為真正的渡劫做準備。",stat:"ti",kind:"tribprep",st:"old final",minStat:["ti", 300],minR:5},
+{id:"b8",t:"肉身渡劫預演",x:"你主動引一道天雷淬體，旁人看得心驚膽跳。這是為真正的渡劫做準備。",stat:"ti",kind:"tribprep",st:"middle old final",minStat:["ti", 300],minR:7},
 {id:"tr_jiangu",t:"劍骨共鳴",x:"你的天生劍骨與古劍塚產生共鳴，萬劍齊齊轉向你，像在朝拜。",stat:"ti",kind:"loot",st:"young middle old",trait:"jiangu"},
 {id:"tr_wudao",t:"悟道奇才的講壇",x:"各派請你開壇講道，台下坐滿了比你年長的修士。你講的每一句都被記錄下來。",stat:"wu",kind:"social",st:"middle old",trait:"wudao"},
 {id:"tr_fuxing",t:"福星的日常",x:"你隨手扶起的老人是隱世高人，隨口問的路通向秘境。福星高照的人，運氣不講道理。",stat:"yun",kind:"loot",st:"young middle old",trait:"fuxing"},
@@ -1015,7 +1020,7 @@ function ri(s,a,b){return a+Math.floor(rngNext(s)*(b-a+1))}
 function pick(s,arr){return arr[Math.floor(rngNext(s)*arr.length)]}
 function toast(msg){var d=document.createElement("div");d.className="toast";d.textContent=msg;$("toasts").appendChild(d);setTimeout(function(){d.remove()},3400)}
 function statNm(id){for(var i=0;i<STATS.length;i++)if(STATS[i].id===id)return STATS[i].nm;return id}
-function yearsPerTurn(s){return s.realm>=7?15:s.realm>=5?8:s.realm>=3?3:s.realm>=2?2:1}
+function yearsPerTurn(s){return s.realm>=8?26:s.realm>=7?18:s.realm>=5?11:s.realm>=3?5:s.realm>=2?2:1}
 /* 人生階段：年齡 + 境界壽元占比雙重判定。修士活得久，階段跟著壽元走，不跟著歲數硬套。 */
 var STAGES=[
 {id:"child",nm:"童年",sub:"山村歲月"},
@@ -1081,7 +1086,7 @@ if(next)return"穩步累積修為，朝"+next.nm+"邁進；事件選「照常」
 return"已近飛升：養好體魄、備好渡劫，迎接天雷。";
 }
 /* ============ 狀態 ============ */
-var S=null, createSel={route:"tian",origin:"village",goals:["ascend","techs","longlife"],name:"",seed:"",daily:false};
+var S=null, createSel={route:"tian",origin:"village",goals:["ascend","techs","fame"],name:"",seed:"",daily:false};
 function originDef(id){for(var i=0;i<ORIGINS.length;i++)if(ORIGINS[i].id===id)return ORIGINS[i];return ORIGINS[0]}
 function routeDef(id){for(var i=0;i<ROUTES.length;i++)if(ROUTES[i].id===id)return ROUTES[i];return ROUTES[0]}
 function dailySeedStr(d){d=d||new Date();var m=String(d.getMonth()+1),day=String(d.getDate());return "DAILY"+d.getFullYear()+(m.length<2?"0":"")+m+(day.length<2?"0":"")+day}
@@ -1099,7 +1104,7 @@ rival:null,allocDone:false,lethalYear:false,
 ownSect:null,techs:[],traits:[],rels:{},log:[],flags:{},phase:"prologue",turn:0,
 dice:[1,1],points:0,alloc:{},event:null,eventQueue:0,summary:[],ended:null,revived:false,
 achs:[],best:{realm:0,rep:0},seenEvents:[],lastEventId:null,stones:origin.stones,value:0,form:100,posture:1,focus:null,season:null,prevSeason:null,lastSeason:null,offer:null,offerResult:null,career:{seasons:0,wins:0,losses:0,champs:0,stonesEarned:0,bestPlace:99,offers:0,injuries:0,peakRating:0},history:[],
-goals:(goals&&goals.length?goals.slice(0,3):["ascend","techs","longlife"]),goalsDone:[],titles:[],chains:[],chainDone:[],rivalArc:null,worldFx:null,lastWorldTurn:-99,recentKinds:[],lastTail:-1,chapters:[],seasonFormat:"normal",lastFormat:null};
+goals:(goals&&goals.length?goals.slice(0,3):["ascend","techs","fame"]),goalsDone:[],titles:[],chains:[],chainDone:[],rivalArc:null,worldFx:null,lastWorldTurn:-99,recentKinds:[],lastTail:-1,chapters:[],seasonFormat:"normal",lastFormat:null};
 Object.keys(route.bonus).forEach(function(k){s.stats[k]+=route.bonus[k]});
 Object.keys(origin.bonus).forEach(function(k){s.stats[k]=Math.max(1,s.stats[k]+origin.bonus[k])});
 STATS.forEach(function(st){
@@ -1123,13 +1128,14 @@ function addLog(s,txt){s.log.unshift(txt);if(s.log.length>120)s.log.length=120}
 function save(){try{if(S)localStorage.setItem("xian-life-v1",JSON.stringify(S))}catch(e){}}
 function load(){try{var raw=localStorage.getItem("xian-life-v1");if(raw){S=JSON.parse(raw);migrateSave();
 if(!S.seenEvents)S.seenEvents=[];if(!S.flags)S.flags={};if(!S.rels)S.rels={};
-if(!S.goals||!S.goals.length)S.goals=["ascend","techs","longlife"];
+if(!S.goals||!S.goals.length)S.goals=["ascend","techs","fame"];
 if(!S.goalsDone)S.goalsDone=S.goals.filter(function(id){return goalDone(S,id)});
 if(!S.titles)S.titles=[];if(!S.chains)S.chains=[];if(!S.chainDone)S.chainDone=[];if(S.rivalArc===undefined)S.rivalArc=null;if(S.worldFx===undefined)S.worldFx=null;if(!S.recentKinds)S.recentKinds=[];if(!S.chapters)S.chapters=[];if(!S.seasonFormat)S.seasonFormat="normal";
 if(S.stones==null)S.stones=0;if(S.value==null)S.value=0;if(S.form==null)S.form=100;
 if(S.posture==null)S.posture=1;if(!S.career)S.career={seasons:0,wins:0,losses:0,champs:0,stonesEarned:0,bestPlace:99,offers:0,injuries:0,peakRating:0};
 if(!S.history)S.history=[];if(S.season===undefined)S.season=null;if(S.prevSeason===undefined)S.prevSeason=null;
 if(S.lastSeason===undefined)S.lastSeason=null;if(S.offer===undefined)S.offer=null;
+if(S.rivalArc&&!S.rivalArc.done&&S.rival){S.rival.nm=S.rivalArc.nm;S.rival.sect=S.rivalArc.sect;S.rival.style=S.rivalArc.style}
 if(S.phase==="midResult")S.phase="summary";
 if(S.phase==="training"&&(!S.courses||!S.courses.length))genCourses();
 if(S.phase==="opening"&&!S.event)S.phase="dice";
@@ -1155,7 +1161,7 @@ S.collPts=collPts;
 if(decline)S.points=Math.max(4,S.points-3);
 S.alloc={};STATS.forEach(function(st){S.alloc[st.id]=0});
 S.summary=[];S.season=null;S.offer=null;S.offerResult=null;S.focus=null;S.posture=1;S.eventQueue=0;
-S.inNodes=false;S.nodeQueue=[];S.nodeIdx=0;S.allocDone=false;S.lethalYear=false;S.media=null;
+S.inNodes=false;S.nodeQueue=[];S.nodeIdx=0;S.allocDone=false;S.lethalYear=false;S.media=null;S.usedInterludes=[];
 S.fatigue=Math.max(0,S.fatigue-30);clampRes();
 S.form=Math.max(70,Math.min(118,ri(S,86,114)-Math.floor(S.fatigue/4)));
 S.seasonFormat=pickSeasonFormat();S.lastFormat=S.seasonFormat;if(S.seasonFormat==="realm")S.flags.lastRealmTurn=S.turn;
@@ -1164,9 +1170,12 @@ S.event=chooseEvent();
 S.storyEvent=null;
 S.phase="opening";save();render();
 }
+function allocRoom(){return STATS.some(function(st){return S.stats[st.id]+(S.alloc[st.id]||0)<capFor(st.id)})}
 function confirmAlloc(){
 var left=S.points-Object.keys(S.alloc).reduce(function(a,k){return a+S.alloc[k]},0);
-if(left>0){toast("還有 "+left+" 點沒分配");return}
+if(left>0&&allocRoom()){toast("還有 "+left+" 點沒分配");return}
+if(left>0){/* 九維全達潛力上限：剩點換靈石，不卡關 */
+S.stones+=left*25;S.summary.push({t:"潛力已滿・剩點換靈石",v:left*25});toast("九維已達潛力上限，剩 "+left+" 點換成 "+(left*25)+" 靈石")}
 Object.keys(S.alloc).forEach(function(k){
 if(S.alloc[k]>0){S.stats[k]+=S.alloc[k];S.summary.push({t:statNm(k),v:S.alloc[k]})}
 });
@@ -1338,6 +1347,8 @@ if(!S.rivalArc||(S.rivalArc.done&&S.turn>=S.rivalArc.nextTurn&&S.age<400)){
 var rp=pick(S,RIVAL_POOL);
 var gen=S.rivalArc?S.rivalArc.gen+1:1;
 S.rivalArc={nm:rp.nm,sect:rp.sect,style:rp.style,stage:0,relation:0,gen:gen,done:false,nextTurn:S.turn};
+/* 宿敵只有一個人：篇章宿敵與每年對照的宿敵是同一位 */
+if(S.rival){S.rival.nm=rp.nm;S.rival.sect=rp.sect;S.rival.style=rp.style}
 }
 if(S.rivalArc&&!S.rivalArc.done&&S.turn>=S.rivalArc.nextTurn)return rivalEvent(S.rivalArc,stage);
 }
@@ -1357,23 +1368,25 @@ var we=pick(S,wpool);S.lastWorldTurn=S.turn;
 (S.seenEvents=S.seenEvents||[]).push(we.id);
 return markEvent(materialize(we,stage));
 }}
+/* 週期性大事一年最多一次（chooseEvent 一年會被呼叫多次） */
+function oncePerTurn(kind){S.flags._once=S.flags._once||{};if(S.flags._once[kind]===S.turn)return false;S.flags._once[kind]=S.turn;return true}
 /* 自創宗門決策 */
-if(S.ownSect&&S.turn%3===0){
+if(S.ownSect&&S.turn%3===0&&oncePerTurn("ownsect")){
 var elder=(stage.id==="old"||stage.id==="final");
 return markEvent({kind:"ownsect",stage:stage.id,
 t:elder?"宗門傳承":"宗門事務",
 x:elder?"你年事已高，弟子們在殿外等候請示："+S.ownSect.nm+"的下一任掌門，該由誰來接？宗門的未來，繫於你一念。"
 :"弟子們在殿外等候請示："+S.ownSect.nm+"今年該往哪個方向走？",stat:"mei"});
 }
-if(S.sect&&S.sect!=="sanxiu"&&S.turn%6===0&&(stage.id==="teen"||stage.id==="young"||stage.id==="middle"))
+if(S.sect&&S.sect!=="sanxiu"&&S.turn%6===0&&(stage.id==="teen"||stage.id==="young"||stage.id==="middle")&&oncePerTurn("tournament"))
 return markEvent({kind:"tournament",stage:stage.id,t:"宗門大比",x:"三年一度的大比到了，掌門與長老都在看。名次決定你在宗門的地位。",stat:"ti"});
-if(S.realm>=7&&!S.flags.gate&&S.turn%6===3&&(stage.id==="middle"||stage.id==="old")){
+if(S.realm>=7&&!S.flags.gate&&S.turn%6===3&&(stage.id==="middle"||stage.id==="old")&&oncePerTurn("gate")){
 return markEvent({kind:"gate",stage:stage.id,t:"一劍破天門",x:"天門在雲海之上若隱若現，傳說唯有絕世劍客能一劍斬開，引動仙界注視。天下修士都在看你這一劍。",stat:"ti"});
 }
-if(S.realm>=3&&!S.flags.dragon&&S.turn%9===5&&(stage.id==="young"||stage.id==="middle"||stage.id==="old")){
+if(S.realm>=3&&!S.flags.dragon&&S.turn%9===5&&(stage.id==="young"||stage.id==="middle"||stage.id==="old")&&oncePerTurn("dragon")){
 return markEvent({kind:"dragon",stage:stage.id,t:"屠龍斬妖",x:"惡龍盤踞黑水潭，妖王率眾圍攻城池，百姓跪求仙師出手。斬了它，你的名字將刻進這片土地的傳說裡。",stat:"ti"});
 }
-if(S.age>=16&&S.turn%5===2&&(stage.id==="teen"||stage.id==="young"||stage.id==="middle")){
+if(S.age>=16&&S.turn%5===2&&(stage.id==="teen"||stage.id==="young"||stage.id==="middle")&&oncePerTurn("prestige")){
 if(S.age<=70&&tianjiaoRank(S)>1){
 var board=tianjiaoBoard(S),myR=boardRank(board),rival=board[myR-2];
 return markEvent({kind:"prestige",stage:stage.id,rival:rival.nm,board:"天驕榜",
@@ -1440,9 +1453,9 @@ function pctBreakdown(choice,statsOverride){
 var ev=S.event||{kind:"cult",stat:"wu"};
 var st=statsOverride||S.stats;
 var w=eventWeights(ev);
-var base=[34,58,82][choice];
-var p1=statContrib(st[w[0]]||0,34,140);
-var p2=statContrib(st[w[1]]||0,14,170);
+var base=[25,47,70][choice];
+var p1=statContrib(st[w[0]]||0,32,190);
+var p2=statContrib(st[w[1]]||0,13,230);
 var tech=Math.min(10,techPow(S));
 var misc=0,miscLabel="特質／狀態";
 if(ev.kind==="fight"&&hasTrait(S,"jiangu"))misc+=12;
@@ -1462,7 +1475,7 @@ var wfx=worldFxDef();
 if(wfx&&ev.kind==="fight"&&(S.worldFx.fx==="beast"||S.worldFx.fx==="demon"||S.worldFx.fx==="war"))misc-=5;
 if(wfx&&ev.kind==="cult"&&(S.worldFx.fx==="tide"||S.worldFx.fx==="lecture"||S.worldFx.fx==="blessing"))misc+=6;
 var raw=base+p1+p2+tech+misc;
-var total=Math.max(5,Math.min(97,raw));
+var total=Math.max(4,Math.min(95,raw));
 var parts=[{label:"基礎",v:base},{label:statNm(w[0])+"加成",v:p1},{label:statNm(w[1])+"加成",v:p2}];
 if(tech)parts.push({label:"功法",v:tech});
 if(misc)parts.push({label:miscLabel,v:misc});
@@ -1691,7 +1704,8 @@ S.event=makeRealmEvent(ev.step+1,ev.theme,ev.loot||0,ev.seenScenes,S.lastResult.
 S.phase="event";save();render();return;
 }
 S.eventQueue=0;
-if(S.afterEvent==="training"||S.afterEvent==="node"){S.phase="result";save();render();return}
+if(S.afterEvent==="training"){S.afterEvent=null;S.flash=S.lastResult;genCourses();S.phase="training";save();render();return}
+if(S.afterEvent==="node"){S.afterEvent=null;S.flash=S.lastResult;nextNode();return}
 S.phase="summary";
 save();finishYear();
 }
@@ -1711,19 +1725,31 @@ var ypt=yearsPerTurn(S);
 S.age+=ypt;
 /* 自然恢復與衰老 */
 var life=REALMS[S.realm].life+(S.flags.lifeBonus||0);
-if(S.age>life*0.85)S.health=Math.max(0,S.health-ri(S,5,12));else if(S.age>life*0.7)S.health=Math.max(0,S.health-ri(S,2,6));
-else S.health=Math.min(100,S.health+6);
+if(S.age>life*0.85)S.health=Math.max(0,S.health-ri(S,7,15));else if(S.age>life*0.68)S.health=Math.max(0,S.health-ri(S,3,8));
+else if(S.age>life*0.5)S.health=Math.min(100,S.health+2);
+else S.health=Math.min(100,S.health+5);
 /* 突破 */
 var notes=[];
 ensureVariety();
 if(S.worldFx){S.worldFx.left--;if(S.worldFx.left<=0){notes.push("天下大勢「"+WORLD_FX[S.worldFx.fx].nm+"」結束，江湖恢復平靜。");S.worldFx=null}}
 while(S.realm<10&&S.stats.xiu>=REALMS[S.realm+1].need){
 var target=S.realm+1;
-if(target===10){ /* 渡劫飛升判定 */
-var p=28+Math.min(22,Math.floor(S.stats.ti/70))+Math.min(14,techPow(S))+(hasTrait(S,"wudao")?8:0)+Math.min(12,(S.flags.tribPrep||0)*4);
-if(rngNext(S)*100<p){S.realm=10;S.ended="ascend";notes.push("天雷九道，你一一扛下——白日飛升！")}
-else{S.health=Math.max(1,S.health-60);S.stats.xiu=Math.round(S.stats.xiu*0.78);notes.push("渡劫失敗！修為大損，僥倖保住性命。");S.flags.tribFail=(S.flags.tribFail||0)+1}
+if(target===10){ /* 渡劫飛升判定：準備越足越穩，失敗真的會死人 */
+var p=14+Math.min(16,Math.floor(S.stats.ti/85))+Math.min(10,techPow(S))+(hasTrait(S,"wudao")?6:0)+Math.min(24,(S.flags.tribPrep||0)*8)+Math.min(8,Math.floor(S.stats.gen/110));
+if(rngNext(S)*100<p){S.realm=10;S.ended="ascend";notes.push("天雷九道，你一一扛下——白日飛升！（渡劫成功率原為 "+p+"%）")}
+else{S.health-=58;S.stats.xiu=Math.round(S.stats.xiu*0.6);S.lethalYear=true;
+notes.push("渡劫失敗！天雷劈碎經脈，修為大損（成功率原為 "+p+"%）。"+(S.health>0?"僥倖保住性命，先養傷再備戰。":""));
+S.flags.tribFail=(S.flags.tribFail||0)+1}
 break;
+}
+/* 突破瓶頸：修為夠了不等于破境，悟性與根骨決定成敗 */
+if(target>=3){
+var bp=52+Math.min(20,Math.floor(S.stats.wu/45))+Math.min(14,Math.floor(S.stats.gen/55))+(hasTrait(S,"wudao")?8:0);
+if(rngNext(S)*100>=bp){
+S.stats.xiu=Math.round(REALMS[target].need*0.86);S.health=Math.max(5,S.health-16);
+notes.push("衝擊"+REALMS[target].nm+"期失敗！瓶頸如牆（成功率原為 "+bp+"%），修為回落，養傷再戰。");
+addLog(S,"衝擊"+REALMS[target].nm+"期失敗。");break;
+}
 }
 S.realm=target;S.health=Math.min(100,S.health+25);
 notes.push("突破成功！踏入<b>"+REALMS[target].nm+"期</b>，壽元大增。");
@@ -1751,7 +1777,7 @@ S.yearNotes=notes;
 /* 結局判定 */
 life=REALMS[S.realm].life+(S.flags.lifeBonus||0);
 if(!S.ended){
-if(S.health<=0&&S.lethalYear)S.ended="injury";
+if(S.health<=0&&(S.lethalYear||S.age>life*0.85))S.ended="injury";
 else if(S.age>=life)S.ended="old";
 else if(S.health<5)S.health=5;
 }
@@ -1919,7 +1945,7 @@ social:st.mei*0.55+st.yun*0.18+st.wu*0.14+st.yao*0.1
 function benchPower(){
 var st=lifeStage(S).id;
 var stageF={child:0.38,teen:0.62,young:0.85,middle:1,old:1.05,final:1.12}[st]||1;
-return (34+S.realm*62+S.age*1.05+Math.max(0,S.age-100)*1.6)*stageF;
+return (42+S.realm*78+S.age*1.25+Math.max(0,S.age-100)*2.0)*stageF;
 }
 function seasonLabel(){
 var st=lifeStage(S).id;
@@ -1948,7 +1974,7 @@ return Math.max(1,Math.min(32,Math.round(33-r*16+(noise||0))));
 }
 function placeBonus(place){
 var base=place===1?120:place<=3?80:place<=8?45:place<=16?20:5;
-return base*(0.5+S.realm*0.35+S.age/70);
+return base*(0.5+S.realm*0.3+Math.min(S.age,600)/170);
 }
 function projectSeason(f,posture){
 var r=expectedRating(f,posture),pw=powers(),ypt=yearsPerTurn(S);
@@ -1961,7 +1987,7 @@ stones:stones,xiu:xiu,injury:injuryChance(f,posture)};
 }
 function salaryBase(place){
 if(S.age<13)return S.stats.mei*0.3+placeBonus(place)*0.3;
-return S.rep*0.3+S.rank*45+S.realm*26+S.stats.mei*0.35+(S.trust||50)*0.45+placeBonus(place)+(S.ownSect?S.ownSect.fame*0.4:0);
+return Math.min(S.rep,420)*0.3+S.rank*45+S.realm*26+S.stats.mei*0.35+(S.trust||50)*0.45+placeBonus(place)+(S.ownSect?Math.min(S.ownSect.fame,500)*0.4:0);
 }
 function computeValue(){
 ensureCareer();
@@ -2212,7 +2238,10 @@ S.summary.push({t:c.nm+"（"+statNm(c.stat)+"）",v:c.amt});
 });
 clampRes();addLog(S,"修煉課程："+lines.join("；")+"。");
 S._pickStory=true;S.storyEvent=chooseEvent();S._pickStory=false;S.storyUsed=false;
-S.phase="dice";save();render();
+S.phase="dice";
+/* 預填「拚大事」分配：可以直接確認，想改再自己調 */
+var w=S.storyEvent?eventWeights(S.storyEvent):["wu","xiu"];var weights={xiu:0.3};weights[w[0]]=1;weights[w[1]]=0.6;
+distributeAlloc(weights);save();render();
 }
 var NODE_LABELS={story:"故事事件",season:"關鍵時刻・賽季",interlude:"生活插曲",rival:"宿敵對照"};
 function buildNodes(){
@@ -2234,8 +2263,10 @@ S.afterEvent="node";S.phase="event";
 }else if(type==="season"){S.phase="focus"}
 else if(type==="rival"){S.phase="rival"}
 else{
-var pool=INTERLUDES.filter(function(x){return x.id!==S.lastInterlude});
-S.interlude=pick(S,pool);S.lastInterlude=S.interlude.id;S.phase="interlude";
+S.usedInterludes=S.usedInterludes||[];
+var pool=INTERLUDES.filter(function(x){return S.usedInterludes.indexOf(x.id)<0});
+if(!pool.length){S.usedInterludes=[];pool=INTERLUDES.slice()}
+S.interlude=pick(S,pool);S.lastInterlude=S.interlude.id;S.usedInterludes.push(S.interlude.id);S.phase="interlude";
 }
 save();render();
 }
@@ -2266,10 +2297,11 @@ clampRes();
 }
 function resolveInterlude(idx){
 var it=S.interlude,opt=it.opts[idx],lines=[];
+if(opt.fx.stones&&opt.fx.stones<0&&S.stones<-opt.fx.stones){toast("靈石不足（需要 "+(-opt.fx.stones)+"，你只有 "+fmt(S.stones)+"），換一個選擇");return}
 applyFx(opt.fx,lines);
 S.lastResult={ok:true,msg:it.nm+"——"+opt.nm+"。生活的小事，也在塑造你。",lines:lines};
 addLog(S,it.nm+"："+opt.nm+"（"+lines.join("、")+"）");
-S.afterEvent="node";S.phase="result";save();render();
+S.afterEvent=null;S.flash=S.lastResult;nextNode();
 }
 function resolveRivalNode(choice){
 var ps=playerScore(),rs=S.rival.score,lines=[],msg="";
@@ -2290,7 +2322,7 @@ msg="你避其鋒芒，回去睡了個好覺。江湖笑你怯戰，你笑江湖
 }
 clampRes();S.lastResult={ok:choice!==0||lines[0]==="名望 +12",msg:msg,lines:lines};
 addLog(S,"宿敵對照「"+S.rival.nm+"」："+msg);
-S.afterEvent="node";S.phase="result";save();render();
+S.afterEvent=null;S.flash=S.lastResult;nextNode();
 }
 function rivalCardHtml(){
 var ps=playerScore(),rs=S.rival.score,mx=Math.max(ps,rs,1);
@@ -2432,7 +2464,7 @@ $("main").innerHTML='<div class="card"><span class="step-tag">開 年 卡 ・ '+
 +(S.catchUp?'落後宿敵，今年修煉點含<b>追趕加成 +'+S.catchUp+'</b>。':'')
 +(S.collPts?'收藏加成修煉點 +'+S.collPts+'。':'')+'</p>'
 +formatBannerHtml()+rivalCardHtml()
-+'<div class="unlock">今年流程：<b>人生事件 → 修煉課程 5 選 3 → 分配九維修煉點 → 年中節點 5–7 個 → 年終媒體總結 → 榮譽與天下消息</b></div>'
++'<div class="unlock">今年流程：<b>人生事件 → 修煉課程 5 選 3 → 分配九維修煉點 → 年中節點 5–7 個 → 年終總結</b></div>'
 +'<button class="big-btn" id="openNext">下一步：人生事件「'+esc(S.event?S.event.t:"")+'」</button></div>';
 $("openNext").onclick=function(){S.afterEvent="training";S.phase="event";save();render()};
 }
@@ -2452,6 +2484,7 @@ return '<button class="course-card'+(sel?" sel":"")+'" data-course="'+c.id+'">'
 +(c.trust?'・信任 <b>+'+c.trust+'</b>':"")+(c.stones?'・靈石 <b>+'+c.stones+'</b>':"")
 +'<br>疲勞 <b style="color:'+(c.fatigue>0?"#a83e2e":"#0f8a5f")+'">'+(c.fatigue>0?"+":"")+c.fatigue+'</b></div></button>';
 }).join("")+'</div>'
++'<div class="btn-row"><button class="btn ghost" id="trainAuto" type="button">幫我選課（挑修煉點最高的 3 門）</button></div>'
 +'<button class="big-btn" id="trainOk" '+(S.trainingSel.length!==3?"disabled":"")+'>'+(S.trainingSel.length!==3?"還要選 "+(3-S.trainingSel.length)+" 門":"下一步：分配九維修煉點")+'</button></div>';
 Array.prototype.forEach.call(document.querySelectorAll("[data-course]"),function(b){
 b.onclick=function(){
@@ -2463,6 +2496,7 @@ save();renderTraining();
 };
 });
 $("trainOk").onclick=applyTraining;
+$("trainAuto").onclick=function(){S.trainingSel=S.courses.slice().sort(function(a,b){return (b.pts+b.amt/10)-(a.pts+a.amt/10)}).slice(0,3).map(function(c){return c.id});save();renderTraining()};
 }
 function renderInterlude(){
 var it=S.interlude;
@@ -2470,7 +2504,8 @@ $("main").innerHTML='<div class="card"><span class="step-tag">'+S.age+' 歲 ・ 
 +nodeProgressHtml()
 +'<h2>'+esc(it.nm)+'</h2><p>'+esc(it.x)+'</p>'
 +'<div class="choices">'+it.opts.map(function(o,i){
-return choiceHtml(i,["閒","情","道"][i],["linear-gradient(160deg,#3a8a6c,#2f7d63)","linear-gradient(160deg,#bc4c38,#a83e2e)","linear-gradient(160deg,#dcb968,#c9a24b)"][i],o.nm,o.ds,null,'<span class="type-tag type-trade">確定取捨・無機率</span>');
+var poor=o.fx.stones&&o.fx.stones<0&&S.stones<-o.fx.stones;
+return choiceHtml(i,["閒","情","道"][i],["linear-gradient(160deg,#3a8a6c,#2f7d63)","linear-gradient(160deg,#bc4c38,#a83e2e)","linear-gradient(160deg,#dcb968,#c9a24b)"][i],o.nm,o.ds+(poor?"（靈石不足）":""),null,'<span class="type-tag type-trade">確定取捨・無機率</span>');
 }).join("")+'</div></div>';
 Array.prototype.forEach.call(document.querySelectorAll("[data-choice]"),function(b){
 b.onclick=function(){resolveInterlude(parseInt(b.getAttribute("data-choice"),10))};
@@ -2510,8 +2545,13 @@ $("main").innerHTML='<div class="card"><span class="step-tag">年 終 媒 體 �
 +'<h3 class="serif" style="margin:18px 0 2px;font-size:17px;letter-spacing:.12em">江湖留言</h3>'
 +m.comments.map(function(c){return '<div class="comment"><div class="who">'+esc(c.who)+'</div>'+esc(c.txt)+'</div>'}).join("")
 +careerStripHtml()+sparklineHtml()
-+'<button class="big-btn" id="mediaNext">下一步：榮譽與天下消息</button></div>';
-$("mediaNext").onclick=function(){S.phase="honors";save();render()};
++(S.yearNotes||[]).map(function(n){return '<div class="unlock'+(n.indexOf("★")===0?" milestone":"")+'">'+n+'</div>'}).join("")
++'<h3 class="serif" style="margin:18px 0 4px;font-size:17px;letter-spacing:.12em">天下消息</h3>'
++(S.honorsNews||[]).map(function(n){return '<div class="comment">'+esc(n)+'</div>'}).join("")
++rivalCardHtml()
++'<p class="hint" style="margin-top:13px">下一個目標：'+nextGoalText()+'・人生目標已達成 '+goalsDoneCount()+" / "+S.goals.length+'</p>'
++'<button class="big-btn" id="mediaNext">下一步：'+(S.age+yearsPerTurn(S))+' 歲開年卡</button></div>';
+$("mediaNext").onclick=startYear;
 }
 function renderHonors(){
 ensureCareer();
@@ -2564,6 +2604,14 @@ else if(S.phase==="midResult")renderResult(true);
 else if(S.phase==="summary")renderResult(false);
 else if(S.phase==="yearEnd")renderYearEnd();
 else if(S.phase==="ending")renderEnding();
+if(S&&S.flash&&S.phase!=="result"&&S.phase!=="ending"){
+var fl=S.flash;S.flash=null;
+var card=document.querySelector("#main .card");
+if(card){var fd=document.createElement("div");fd.className="flash-result "+(fl.ok?"ok":"bad");
+fd.innerHTML='<b>'+(fl.ok?"事成":"未成")+'</b> '+esc(fl.msg)+(fl.lines&&fl.lines.length?'<div class="flash-lines">'+esc(fl.lines.join("・"))+'</div>':"");
+var tag=card.querySelector(".step-tag");
+if(tag&&tag.nextSibling)card.insertBefore(fd,tag.nextSibling);else card.insertBefore(fd,card.firstChild);}
+}
 renderDrawers();
 window.scrollTo(0,0);
 }
@@ -2639,7 +2687,7 @@ var seed=createSel.seed||("XIAN"+Math.floor(1000+Math.random()*9000));
 createSel.seed=seed;
 var leg=legacyInfo(),meta=loadMeta(),today=dailySeedStr();
 $("main").innerHTML='<div class="card"><span class="step-tag">創 建 道 號</span>'
-+'<h2>這一世，你想怎麼活？</h2><p>先過<b>少年序章</b>埋下伏筆，之後每年走固定循環：<b>開年卡 → 人生事件 → 修煉課程 5 選 3 → 分配九維修煉點（有潛力上限與雷達圖）→ 年中節點 5–7 個 → 年終媒體總結 → 榮譽與天下消息</b>。宿敵每年平行成長，落後有追趕加成。先定下 <b>3 個人生目標</b>。</p>'
++'<h2>這一世，你想怎麼活？</h2><p>先過<b>少年序章</b>埋下伏筆，之後每年走固定循環：<b>開年卡 → 人生事件 → 修煉課程 5 選 3 → 分配九維修煉點（有潛力上限與雷達圖）→ 年中節點 5–7 個 → 年終總結</b>。宿敵每年平行成長，落後有追趕加成。先定下 <b>3 個人生目標</b>。</p>'
 +(leg?'<div class="legacy-card"><b>前世傳承卡</b>：前世「'+esc(leg.name)+'」（'+esc(leg.title)+'）已成為宗門長老，這一世照拂你：信任 +8、靈石 +'+(50+(leg.realm||0)*20)+((leg.realm||0)>=4?"、九維潛力上限各 +5":"")+'。（每日挑戰不套用）</div>':"")
 +'<div class="daily-card"><b>每日種子挑戰</b>：今日種子 <b>'+today+'</b>，全員同靈根、同出身、同命運，只比選擇。'
 +'<div class="btn-row"><button class="btn amber" id="dailyBtn" type="button">'+(createSel.daily?"✓ 已選每日挑戰":"挑戰今日種子")+'</button></div></div>'
@@ -2655,7 +2703,7 @@ $("main").innerHTML='<div class="card"><span class="step-tag">創 建 道 號</s
 +'</div>'
 +'<label class="lab" for="cseed">種子碼（同種子＋同選擇＝同人生，可分享給朋友重玩）</label>'
 +'<div class="seed-row"><input class="txt-in" id="cseed" maxlength="16" value="'+esc(seed)+'"><button class="btn ghost" id="diceSeed" type="button">隨機</button></div>'
-+'<button class="big-btn" id="startBtn" '+(createSel.goals.length!==3?"disabled":"")+'>'+(createSel.goals.length!==3?"先選滿 3 個目標":"下一步：少年序章")+'</button>'
++'<button class="big-btn static-btn" id="startBtn" '+(createSel.goals.length!==3?"disabled":"")+'>'+(createSel.goals.length!==3?"先選滿 3 個目標":"下一步：少年序章")+'</button>'
 +(resumeLife&&resumeLife.phase!=="create"?'<div class="btn-row"><button class="btn amber" id="resumeBtn">繼續上一世（'+esc(resumeLife.name)+'・'+resumeLife.age+'歲）</button></div>':"")
 +'<h3 class="serif" style="margin:22px 0 2px;font-size:17px;letter-spacing:.12em">過往人生</h3>'+pastLivesHtml()
 +'<h3 class="serif" style="margin:18px 0 2px;font-size:17px;letter-spacing:.12em">收藏圖鑑（'+meta.collection.length+' / '+COLLECTIBLES.length+'）</h3>'+albumHtml()
@@ -2727,7 +2775,7 @@ return '<div class="alloc-row"><div class="ainfo"><div class="anm">'+st.nm+'</di
 +formatBannerHtml()+oddsPreviewHtml()
 +'<p class="hint" style="margin-top:11px">今年建議：'+yearlyTip()+'</p>'
 +'<div class="quick-row"><button id="qEvent">拚大事</button><button id="qGoal">衝突破</button><button id="qAvg">平均</button><button id="qXiu">全修為</button><button id="qClear">清除</button></div>'
-+'<button class="big-btn" id="allocOk" '+(left>0?"disabled":"")+'>'+(left>0?"還剩 "+left+" 點":nextLabel)+'</button></div>';
++'<button class="big-btn" id="allocOk" '+((left>0&&allocRoom())?"disabled":"")+'>'+(left>0?(allocRoom()?"還剩 "+left+" 點":"潛力已滿，剩 "+left+" 點換靈石・"+nextLabel):nextLabel)+'</button></div>';
 Array.prototype.forEach.call(document.querySelectorAll("[data-inc]"),function(b){b.onclick=function(){S.alloc[b.getAttribute("data-inc")]++;save();renderDice();renderGoalBar()}});
 Array.prototype.forEach.call(document.querySelectorAll("[data-dec]"),function(b){b.onclick=function(){S.alloc[b.getAttribute("data-dec")]--;save();renderDice();renderGoalBar()}});
 $("qEvent").onclick=function(){var w=S.storyEvent?eventWeights(S.storyEvent):["wu","xiu"];var weights={xiu:0.25};weights[w[0]]=1;weights[w[1]]=0.6;distributeAlloc(weights)};
@@ -3074,6 +3122,7 @@ bindRestart(el);
 function openMenu(){
 if(!S)return;
 var ov=$("menuOverlay");
+if(ov.className==="open"){closeMenu();return}
 ov.innerHTML='<div class="menu-panel"><div class="menu-head"><h3>人 生 卷 軸</h3>'
 +'<button class="menu-close" id="menuClose" type="button">關閉</button></div>'
 +'<div class="menu-goals"><h4>人生目標（'+goalsDoneCount()+" / "+S.goals.length+'）</h4>'+goalsChecklistHtml()+'</div>'
